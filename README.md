@@ -89,6 +89,9 @@ A Django-based Leave Management System designed to simplify employee leave appli
 ### Leave Applications and Upcoming Approved Leaves
 ![Leave Applications](screenshots/leave-applications.png)
 
+### Apply for Leave
+![Apply for Leave](screenshots/apply-leave.png)
+
 ## Author
 
 Sai Deekshitha Kakitha
