@@ -69,6 +69,13 @@ A Django-based Leave Management System designed to simplify employee leave appli
 
 8. Open `http://127.0.0.1:8000/` in your browser.
 
+## Screenshots
+
+### Home Page
+![LeaveEase Home Page](screenshots/home.png)
+
 ## Author
 
 Sai Deekshitha Kakitha
+
+[def]: screenshots/home.png
