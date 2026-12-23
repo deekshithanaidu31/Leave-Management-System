@@ -75,8 +75,19 @@ A Django-based Leave Management System designed to simplify employee leave appli
 ![LeaveEase Home Page](screenshots/home.png)
 ### Registration Page
 ![Registration Page](screenshots/register.png)
+
 ### Login Page
 ![Login Page](screenshots/login.png)
+## Employee Module
+
+### Employee Dashboard
+![Employee Dashboard](screenshots/employee-dashboard.png)
+
+### Monthly Leave Summary
+![Monthly Leave Summary](screenshots/monthly-summary.png)
+
+### Leave Applications and Upcoming Approved Leaves
+![Leave Applications](screenshots/leave-applications.png)
 
 ## Author
 
