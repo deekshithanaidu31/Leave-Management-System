@@ -1,0 +1,86 @@
+
+from django.shortcuts import render, redirect
+from django.contrib.auth import get_user_model, authenticate, login
+from django.contrib import messages
+from django.contrib.auth import logout
+
+User = get_user_model()
+
+
+# EMPLOYEE / MANAGER REGISTRATION
+def register(request):
+
+    if request.method == "POST":
+
+        full_name = request.POST.get("full_name", "").strip()
+        username = request.POST.get("username", "").strip()
+        email = request.POST.get("email", "").strip()
+        password = request.POST.get("password", "")
+        confirm_password = request.POST.get("confirm_password", "")
+        role = request.POST.get("role")
+        department = request.POST.get("department", "").strip()
+
+        if not all([full_name, username, email, password, confirm_password, role, department]):
+            messages.error(request, "Please fill in all fields.")
+            return redirect("register")
+
+        if password != confirm_password:
+            messages.error(request, "Passwords do not match.")
+            return redirect("register")
+
+        if User.objects.filter(username=username).exists():
+            messages.error(request, "Username already exists.")
+            return redirect("register")
+
+        if User.objects.filter(email=email).exists():
+            messages.error(request, "Email already exists.")
+            return redirect("register")
+
+        if role not in ["EMPLOYEE", "MANAGER"]:
+            messages.error(request, "Invalid role selected.")
+            return redirect("register")
+
+        first_name = full_name.split(" ", 1)[0]
+        last_name = full_name.split(" ", 1)[1] if " " in full_name else ""
+
+        User.objects.create_user(
+            username=username,
+            email=email,
+            password=password,
+            first_name=first_name,
+            last_name=last_name,
+            role=role,
+            department=department
+        )
+
+        messages.success(request, "Account created successfully! Please login.")
+        return redirect("login")
+
+    return render(request, "accounts/register.html")
+
+
+# USER LOGIN
+def login_view(request):
+
+    if request.method == "POST":
+
+        username = request.POST.get("username")
+        password = request.POST.get("password")
+
+        user = authenticate(
+            request,
+            username=username,
+            password=password
+        )
+
+        if user is not None:
+            login(request, user)
+            return redirect("dashboard")
+
+        messages.error(request, "Invalid username or password.")
+
+    return render(request, "accounts/login.html")
+# USER LOGOUT
+def logout_view(request):
+    logout(request)
+    return redirect("home")

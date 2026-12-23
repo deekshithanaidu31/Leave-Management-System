@@ -1,0 +1,293 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manager Dashboard | LeaveEase</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f5f3ff;
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+            background: white;
+            padding: 18px 35px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .brand {
+            color: #6842c2;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .container {
+            margin-top: 40px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px #ddd;
+            height: 100%;
+        }
+
+        .stat-card h2 {
+            color: #6842c2;
+            font-weight: bold;
+        }
+
+        .section-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 25px;
+            box-shadow: 0 5px 20px #eee;
+        }
+
+        .btn-purple {
+            background: #6842c2;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            border: none;
+        }
+
+        .btn-purple:hover {
+            background: #50309c;
+            color: white;
+        }
+
+        .notification-card {
+            background: #faf8ff;
+            border: 1px solid #eee5ff;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+
+        .notification-unread {
+            border-left: 5px solid #6842c2;
+            background: #f3edff;
+        }
+
+        .notification-message {
+            color: #39265e;
+            font-weight: 600;
+        }
+
+        .notification-time {
+            color: #888;
+            font-size: 12px;
+        }
+
+        .notification-bell {
+            background: #f1eaff;
+            color: #6842c2;
+            border: none;
+            border-radius: 9px;
+            padding: 9px 15px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .notification-bell:hover {
+            background: #e5d9ff;
+            color: #50309c;
+        }
+
+        .empty-message {
+            color: #999;
+            text-align: center;
+            padding: 25px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar d-flex justify-content-between align-items-center">
+
+    <span class="brand">LeaveEase</span>
+
+    <div class="d-flex align-items-center gap-3">
+
+        <a href="#notifications" class="notification-bell position-relative">
+            🔔 Notifications
+
+            {% if unread_count > 0 %}
+                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                    {{ unread_count }}
+                </span>
+            {% endif %}
+        </a>
+
+        <span>
+            Welcome, {{ request.user.first_name|default:request.user.username }}
+        </span>
+
+        <a href="{% url 'home' %}" class="btn btn-outline-primary btn-sm">
+            Home
+        </a>
+
+        <a href="{% url 'logout' %}" class="btn btn-outline-danger btn-sm">
+            Logout
+        </a>
+
+    </div>
+
+</nav>
+
+
+<div class="container">
+
+    <h2>Manager Dashboard</h2>
+
+    <p class="text-muted">
+        Manage your team's leave requests.
+    </p>
+
+
+    <!-- STATISTICS -->
+    <div class="row g-4 mt-2">
+
+        <div class="col-md-4">
+            <div class="stat-card">
+                <p>Total Employees</p>
+                <h2>--</h2>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="stat-card">
+                <p>Pending Requests</p>
+                <h2>--</h2>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="stat-card">
+                <p>Approved Requests</p>
+                <h2>--</h2>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- NOTIFICATIONS -->
+    <div class="section-card" id="notifications">
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+
+            <h4 class="mb-0">🔔 Notifications</h4>
+
+            {% if unread_count > 0 %}
+                <span class="badge bg-danger">
+                    {{ unread_count }} New
+                </span>
+            {% endif %}
+
+        </div>
+
+        <p class="text-muted">
+            Notifications about new employee leave applications.
+        </p>
+
+        {% for notification in notifications %}
+
+            <div class="notification-card
+                {% if not notification.is_read %}
+                    notification-unread
+                {% endif %}">
+
+                <div class="d-flex justify-content-between flex-wrap">
+
+                    <div>
+
+                        <p class="notification-message mb-1">
+                            {{ notification.message }}
+                        </p>
+
+                        <p class="mb-1">
+                            Employee:
+                            <strong>
+                                {{ notification.leave_request.employee.username }}
+                            </strong>
+                        </p>
+
+                        <p class="mb-1">
+                            Leave Type:
+                            {{ notification.leave_request.get_leave_type_display }}
+                        </p>
+
+                        <p class="mb-1">
+                            Dates:
+                            {{ notification.leave_request.start_date|date:"d M Y" }}
+                            -
+                            {{ notification.leave_request.end_date|date:"d M Y" }}
+                        </p>
+
+                        <small class="notification-time">
+                            {{ notification.created_at|date:"d M Y, h:i A" }}
+                        </small>
+
+                    </div>
+
+                    <div class="mt-2">
+
+                        {% if not notification.is_read %}
+                            <span class="badge bg-primary">New</span>
+                        {% else %}
+                            <span class="badge bg-secondary">Read</span>
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        {% empty %}
+
+            <div class="empty-message">
+                <h5>No notifications yet!</h5>
+                <p class="mb-0">
+                    New employee leave requests will appear here.
+                </p>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- MANAGE LEAVE REQUESTS -->
+    <div class="section-card">
+
+        <h4>Employee Leave Requests</h4>
+
+        <p class="text-muted">
+            Review and approve employee leave applications.
+        </p>
+
+        <a href="{% url 'manage_leaves' %}" class="btn btn-purple">
+            Manage Leave Requests
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>
