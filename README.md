@@ -92,6 +92,11 @@ A Django-based Leave Management System designed to simplify employee leave appli
 ### Apply for Leave
 ![Apply for Leave](screenshots/apply-leave.png)
 
+## Manager Module
+
+### Manager Dashboard
+![Manager Dashboard](screenshots/manager-dashboard.png)
+
 ## Author
 
 Sai Deekshitha Kakitha
